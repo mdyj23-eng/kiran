@@ -1,0 +1,50 @@
+{
+  "name": "kiran-dms",
+  "private": true,
+  "description": "Kiran DMS: distribution management for Kiran Company (docs/00-README.md)",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "scripts": {
+    "agent:preflight": "node scripts/agent-preflight.mjs",
+    "agent:preflight:test": "node --test scripts/agent-preflight.test.mjs",
+    "backup:test": "node --test scripts/backup/*.test.mjs",
+    "db:test": "vitest run --config supabase/tests/vitest.config.ts",
+    "test:e2e": "pnpm -C apps/web test:e2e",
+    "test:e2e:stack": "node scripts/e2e-stack-run.mjs",
+    "activity:check": "node scripts/activity-log-check.mjs",
+    "env:check": "node scripts/env-check.mjs",
+    "typecheck": "tsc -p supabase/tests/tsconfig.json --noEmit && pnpm -r --if-present typecheck",
+    "staging:smoke": "node scripts/staging-smoke.mjs",
+    "service-role:scan": "node scripts/service-role-scan.mjs",
+    "lint": "biome ci",
+    "format": "biome check --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.11.10",
+    "embedded-postgres": "17.9.0-beta.17",
+    "pg": "^8.16.3",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "unzipper": "0.12.4"
+    },
+    "onlyBuiltDependencies": [
+      "embedded-postgres",
+      "@embedded-postgres/windows-x64",
+      "@embedded-postgres/linux-x64",
+      "esbuild",
+      "sharp",
+      "@tailwindcss/oxide"
+    ]
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1188.0"
+  }
+}

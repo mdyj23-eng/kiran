@@ -25,7 +25,7 @@
     "serwist": "^9.6.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "@types/node": "^26.6.11",
     "@types/pdfkit": "^0.17.7",
     "@types/pg": "^8.11.10",
